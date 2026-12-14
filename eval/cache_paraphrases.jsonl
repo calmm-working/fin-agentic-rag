@@ -1,0 +1,10 @@
+{"id": "para-01", "source_id": "fin-sql-01", "category": "numeric_sql", "expected_scope_key": "NVDA:2024", "question": "How much total revenue did NVIDIA report in FY2024 (in millions USD)?"}
+{"id": "para-02", "source_id": "fin-sql-02", "category": "numeric_sql", "expected_scope_key": "AAPL:2024", "question": "How much net income did Apple earn in FY2024 (in millions USD)?"}
+{"id": "para-03", "source_id": "fin-sql-03", "category": "numeric_sql", "expected_scope_key": "MSFT:2025", "question": "What percentage was Microsoft's operating margin in FY2025?"}
+{"id": "para-04", "source_id": "fin-sql-08", "category": "numeric_sql", "expected_scope_key": "AAPL:2026", "question": "How much was Apple's R&D research and development expense in FY2026 (in millions USD)?"}
+{"id": "para-05", "source_id": "fin-sql-12", "category": "numeric_sql", "expected_scope_key": "MSFT:2026", "question": "How much net income did Microsoft generate in FY2026 (in millions USD)?"}
+{"id": "para-06", "source_id": "fin-rag-01", "category": "narrative_rag", "expected_scope_key": "NVDA:2024", "question": "What third-party foundry and supply chain risks are highlighted in NVIDIA's FY2024 10-K?"}
+{"id": "para-07", "source_id": "fin-rag-03", "category": "narrative_rag", "expected_scope_key": "MSFT:2024", "question": "What cybersecurity and cloud infrastructure risks does Microsoft report in its FY2024 10-K?"}
+{"id": "para-08", "source_id": "fin-hyb-01", "category": "hybrid_calc", "expected_scope_key": "NVDA:2024+2025", "question": "What was NVIDIA's percentage revenue growth from FY2024 to FY2025, and what main drivers did management highlight in the FY2025 MD&A?"}
+{"id": "para-09", "source_id": "fin-cmp-01", "category": "multi_company", "expected_scope_key": "AAPL+MSFT:2025", "question": "By how much did Apple's FY2025 revenue exceed Microsoft's FY2025 revenue (in millions USD)?"}
+{"id": "para-10", "source_id": "fin-cmp-02", "category": "multi_company", "expected_scope_key": "AAPL+MSFT+NVDA:2025", "question": "What was the total combined revenue of NVDA, AAPL, and MSFT in FY2025 (in millions USD)?"}

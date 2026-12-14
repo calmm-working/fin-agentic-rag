@@ -1,0 +1,23 @@
+# V3 optimized = LangGraph Agent + MCP Tools + Hybrid/Rerank + Model Routing + Token Budgeting + Semantic Cache.
+version: v3_optimized
+description: "Optimized agentic RAG with model routing (LIGHT_MODEL/GEN_MODEL), 2000-token context budget, and scope-aware semantic cache"
+
+agent:
+  mode: agentic           # rag_only (V1) | agentic (V2/V3)
+  use_mcp: true
+  max_steps: 4
+
+retrieval:
+  hybrid_bm25: true
+  use_rerank: true
+  k: 5
+  max_context_tokens: 2400
+
+optimization:
+  model_routing: true     # LIGHT_MODEL cho router/SQL, GEN_MODEL cho synthesis
+  semantic_cache: true    # bật Semantic Cache phân vùng theo scope_key (ticker:year)
+  cache_threshold: 0.94
+  cache_ttl_seconds: 3600
+
+generation:
+  temperature: 0.0

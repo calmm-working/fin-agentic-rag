@@ -1,0 +1,24 @@
+# V1 baseline = Naive Vector RAG (không SQL, không rerank, không cache).
+# Các version sau tạo file mới (v2_agentic.yaml, v3_optimized.yaml), không sửa file này.
+version: v1_baseline
+description: "Naive vector RAG baseline without SQL tools, reranker, model routing, or semantic cache"
+
+agent:
+  mode: rag_only          # rag_only (V1) | agentic (V2/V3)
+  use_mcp: false
+  max_steps: 2
+
+retrieval:
+  hybrid_bm25: false
+  use_rerank: false
+  k: 5
+  max_context_tokens: 4000
+
+optimization:
+  model_routing: false    # false = dùng GEN_MODEL cho mọi bước; true = LIGHT_MODEL cho router/SQL
+  semantic_cache: false
+  cache_threshold: 0.92
+  cache_ttl_seconds: 3600
+
+generation:
+  temperature: 0.0

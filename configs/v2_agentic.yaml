@@ -1,0 +1,24 @@
+# V2 agentic = LangGraph Agent + MCP Tools (Read-Only SQLite + Hybrid BM25/Qdrant + Reranker).
+# Model routing và Semantic Cache vẫn tắt để đo riêng hiệu quả của Agentic SQL + Hybrid/Rerank so với V1.
+version: v2_agentic
+description: "LangGraph agent with MCP SQL + Hybrid BM25/Vector retrieval + cross-encoder reranking (no routing/cache)"
+
+agent:
+  mode: agentic           # rag_only (V1) | agentic (V2/V3)
+  use_mcp: true
+  max_steps: 4
+
+retrieval:
+  hybrid_bm25: true
+  use_rerank: true
+  k: 5
+  max_context_tokens: 4000
+
+optimization:
+  model_routing: false    # false = dùng GEN_MODEL cho mọi bước; bật ở V3
+  semantic_cache: false   # bật ở V3
+  cache_threshold: 0.92
+  cache_ttl_seconds: 3600
+
+generation:
+  temperature: 0.0

@@ -1,0 +1,82 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fin-agent-api
+    env_file:
+      - .env
+    environment:
+      FIN_AGENT_CONFIG: configs/v3_optimized.yaml
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - hf_cache:/app/.cache/huggingface
+    command: >
+      uv run --no-sync uvicorn fin_agent.api.app:app
+      --host 0.0.0.0 --port 8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fin-agent-ui
+    env_file:
+      - .env
+    environment:
+      FIN_AGENT_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    command: >
+      uv run --no-sync streamlit run src/fin_agent/ui/streamlit_app.py
+      --server.address 0.0.0.0 --server.port 8501 --server.headless true
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Optional local Langfuse observability stack:
+  #   docker compose --profile observability up -d
+  langfuse-db:
+    image: postgres:16-alpine
+    container_name: fin-agent-langfuse-db
+    profiles: ["observability"]
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: ${LANGFUSE_DB_PASSWORD:-langfuse_local_dev}
+      POSTGRES_DB: langfuse
+    volumes:
+      - langfuse_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langfuse"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  langfuse:
+    image: langfuse/langfuse:2
+    container_name: fin-agent-langfuse
+    profiles: ["observability"]
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://langfuse:${LANGFUSE_DB_PASSWORD:-langfuse_local_dev}@langfuse-db:5432/langfuse
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:-change-me-local-secret}
+      SALT: ${LANGFUSE_SALT:-change-me-local-salt}
+      NEXTAUTH_URL: http://localhost:3000
+      TELEMETRY_ENABLED: "false"
+    depends_on:
+      langfuse-db:
+        condition: service_healthy
+
+volumes:
+  hf_cache:
+  langfuse_pgdata:

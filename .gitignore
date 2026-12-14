@@ -1,0 +1,29 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Secrets
+.env
+
+# Data & generated artifacts (NOT committed)
+data/raw/**
+data/processed/**
+data/index/**
+data/traces/**
+!data/**/.gitkeep
+
+# Eval cache (reports ARE committed as evidence)
+eval/cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
